@@ -9,7 +9,6 @@ use Exception;
 
 class Router
 {
-
     protected array $routes = [];
 
     public function define(array $routes): void
@@ -25,5 +24,4 @@ class Router
 
         throw new NotFoundHttpException("No route defined for this URI: {$uri}");
     }
-
 }

@@ -52,11 +52,11 @@ class QueryBuilder
         return $this;
     }
 
-    public function limit(int $count): static 
+    public function limit(int $count): static
     {
         $this->query = sprintf('%s LIMIT %d', $this->query, $count);
 
-        return $this;    
+        return $this;
     }
 
     public function first(): ?object
@@ -71,10 +71,10 @@ class QueryBuilder
     public function count(): int
     {
         $sql = preg_replace('/SELECT (.*?) FROM/', 'SELECT COUNT(*) FROM', $this->query);
-        
+
         $statement = $this->database->prepare($sql);
         $statement->execute();
-        
+
         return (int) $statement->fetchColumn();
     }
 
@@ -90,5 +90,4 @@ class QueryBuilder
 
         return [];
     }
-
 }

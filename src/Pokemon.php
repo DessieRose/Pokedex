@@ -7,16 +7,17 @@ namespace App;
 class Pokemon
 {
     public function __construct(
-        public int $id, 
+        public int $id,
         public string $name
-    ){}
+    ) {
+    }
 
     public function getImageUrl(): string
     {
-        return "https://img.pokemondb.net/sprites/bank/normal/" . 
+        return "https://img.pokemondb.net/sprites/bank/normal/" .
                str_replace(
-                   ['♂', '♀', '. ', ''], 
-                   ['-m', '-f', '-', ''], 
+                   ['♂', '♀', '. ', ''],
+                   ['-m', '-f', '-', ''],
                    strtolower($this->name)
                ) . ".png";
     }
